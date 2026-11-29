@@ -35,6 +35,8 @@ to `main`. In repository Settings → Pages, the source should be GitHub Actions
 - `concept-bank.css` and `concept-bank.js`: concept filters and the tissue-tile viewer.
 - `assets/concept-bank-data.json` and `.js`: concept metadata, recorded ranks,
   and source-tile links; update both formats together.
+- `comparison.js` and `assets/comparison-data.json` / `.js`: the matched-window
+  comparison selector and its public image index.
 
 
 ## Figure examples
@@ -44,10 +46,15 @@ author-provided qualitative figure. Its edited-tile coverage panel is presented
 as a separate example with Source, 40%, 60%, and 80% frames. Percentages are
 retained as labeled; absolute tile counts and classifier scores are not inferred.
 
-The naive comparison uses cropped naive and reference images from the supplied
-comparison figure. Reference images are not labeled as SCALE outputs. The SCALE
-images are saved outputs for the same source regions; this is a qualitative
-comparison with unmatched edit budgets, not a quantitative benchmark.
+The naive comparison has ten colorectal and ten prostate examples. Each tissue
+row uses a text-only dropdown and shows one Original / Naive editing / SCALE
+triplet at a time. Images for other cases load when selected, with no thumbnail
+previews. All three images switch together once the selected case has loaded.
+
+These examples use the same 1,024 × 1,024-pixel source window and target the
+middle 2×2 cells in a 4×4 feature grid. Generation and blending differ between
+methods. The source PNG pixels are preserved in lossless WebP exports. The
+comparison is qualitative and has no attached classifier scores.
 
 ## SAE concept bank
 
