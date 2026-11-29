@@ -44,20 +44,6 @@
     $(".hero-tissue").style.setProperty("--hero-split", `${e.target.value}%`);
     e.target.setAttribute("aria-valuetext", `${e.target.value}% original image revealed`);
   });
-  const range = $("#comparison-range");
-  function updateSplit() {
-    $("#comparison").style.setProperty("--split", `${range.value}%`);
-    range.setAttribute("aria-valuetext", `${range.value}% original image revealed`);
-  }
-  range.addEventListener("input", updateSplit);
-  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
-    const cell = document.createElement("span");
-    cell.className = `selection-cell${x >= 1 && x <= 2 && y >= 1 && y <= 2 ? " selected" : ""}`;
-    $("#selection-overlay").append(cell);
-  }
-  $("#show-selection").addEventListener("change", (e) => { $("#selection-overlay").hidden = !e.target.checked; });
-  $("#reset-comparison").addEventListener("click", () => { range.value = "50"; updateSplit(); $("#show-selection").checked = false; $("#selection-overlay").hidden = true; });
-  updateSplit();
   $("#copy-citation").addEventListener("click", async () => {
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");

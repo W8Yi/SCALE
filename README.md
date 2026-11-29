@@ -53,10 +53,15 @@ qualitative figure. Its edited-tile coverage panel is presented as a separate
 example with Source, 40%, 60%, and 80% frames. Percentages are retained as
 labeled; absolute tile counts and classifier scores are not inferred.
 
-The naive comparison has ten colorectal and ten prostate examples. Each tissue
-row uses a text-only dropdown and shows one Original / Naive editing / SCALE
-triplet at a time. Images for other cases load when selected, with no thumbnail
-previews. All three images switch together once the selected case has loaded.
+The focused-intervention section combines the central 2×2 explanation with one
+Original / Naive / SCALE comparison row. Tumor and example selectors provide ten
+colorectal and ten prostate cases, remembering the selected case for each tumor.
+A compact 4×4 diagram explains the four central feature targets; a checkbox
+overlays the same targets on all three images. The triplet stays in one row on
+phones as well. Images for other cases load when selected, without thumbnails,
+and all three images switch together once the selected case has loaded. The
+separate large central-edit section has been merged into this view; its saved
+COAD example remains in the gallery.
 
 These examples use the same 1,024 × 1,024-pixel source window and target the
 middle 2×2 cells in a 4×4 feature grid. Generation and blending differ between
