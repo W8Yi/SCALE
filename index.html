@@ -3,6 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+      const startAtTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      startAtTop();
+      window.addEventListener("pageshow", startAtTop);
+    })();
+  </script>
   <meta name="theme-color" content="#f8f9fc">
   <meta name="description" content="SCALE: Towards Whole-Slide Counterfactual Explanations in Cancer Histopathology. Explore concept-grounded tissue editing, progressive generation, and visual explanations for pathology models.">
   <meta property="og:type" content="website">
