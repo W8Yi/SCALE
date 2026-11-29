@@ -41,10 +41,15 @@ to `main`. In repository Settings → Pages, the source should be GitHub Actions
 
 ## Figure examples
 
-The default showcase is the first COAD source/counterfactual pair from the
-author-provided qualitative figure. Its edited-tile coverage panel is presented
-as a separate example with Source, 40%, 60%, and 80% frames. Percentages are
-retained as labeled; absolute tile counts and classifier scores are not inferred.
+The default cover uses the author-provided image57/image58 pair as original
+and counterfactual. Full-resolution 2,048 × 2,048-pixel lossless WebP exports
+preserve the source RGB pixels; responsive 768- and 1,280-pixel versions serve
+smaller displays. The link-sharing image uses the same pair.
+
+The gallery retains the first COAD source/counterfactual pair from the supplied
+qualitative figure. Its edited-tile coverage panel is presented as a separate
+example with Source, 40%, 60%, and 80% frames. Percentages are retained as
+labeled; absolute tile counts and classifier scores are not inferred.
 
 The naive comparison has ten colorectal and ten prostate examples. Each tissue
 row uses a text-only dropdown and shows one Original / Naive editing / SCALE
