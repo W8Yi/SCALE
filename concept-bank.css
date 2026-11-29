@@ -1,0 +1,213 @@
+.concept-bank {
+  border-bottom: 1px solid var(--line);
+}
+.concept-bank .section-heading {
+  margin-bottom: 32px;
+}
+.concept-bank-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+.concept-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.concept-filters button {
+  background: #fff;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 9px 15px;
+  min-height: 44px;
+  font-size: .875rem;
+}
+.concept-filters button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: #bba7d5;
+  color: var(--accent-deep);
+}
+.concept-bank-controls>p {
+  color: var(--muted);
+  font-size: .875rem;
+}
+.concept-bank-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.concept-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.concept-card:hover {
+  border-color: #9f83c3;
+  transform: translateY(-3px);
+}
+.concept-card>img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fff;
+}
+.concept-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px;
+}
+.concept-card-tissue {
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.concept-card h3 {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+.concept-card-latent {
+  font-size: .875rem;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.concept-card-action {
+  font-size: .875rem;
+  color: var(--accent);
+  padding-top: 18px;
+  margin-top: auto;
+}
+.concept-bank-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px 32px;
+  margin-top: 28px;
+  font-size: .875rem;
+}
+.concept-bank-note p {
+  color: var(--muted);
+  max-width: 860px;
+}
+.concept-bank-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.concept-dialog {
+  width: min(1000px, calc(100vw - 48px));
+  max-width: none;
+  max-height: 92vh;
+  border: 1px solid #d4cbdf;
+  border-radius: 5px;
+  padding: 0;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 30px 90px #20122b40;
+  overflow: auto;
+}
+.concept-dialog::backdrop {
+  background: #181020ad;
+}
+.concept-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.concept-dialog-header h2 {
+  margin-top: 7px;
+  font-size: 2rem;
+}
+.concept-dialog-body {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 32px;
+  padding: 28px;
+}
+.concept-dialog-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 16px;
+}
+.concept-dialog-tiles figure {
+  min-width: 0;
+}
+.concept-dialog-tiles img {
+  width: 100%;
+  max-width: 256px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: 1px solid var(--line);
+}
+.concept-dialog-tiles figcaption {
+  padding-top: 8px;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.concept-dialog-tiles figcaption strong,
+.concept-dialog-tiles figcaption span {
+  display: block;
+}
+.concept-dialog-tiles figcaption strong {
+  font-weight: 600;
+}
+.concept-dialog-tiles figcaption span {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  margin-top: 3px;
+}
+.concept-dialog-details>p {
+  margin-bottom: 22px;
+}
+.concept-dialog-details dl>div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .875rem;
+}
+.concept-dialog-details dt {
+  color: var(--muted);
+}
+.concept-dialog-details dd {
+  margin: 3px 0 0;
+}
+.concept-dialog-details .concept-selection {
+  font-size: .875rem;
+  color: var(--muted);
+  margin-top: 22px;
+}
+@media (max-width: 1050px) {
+  .concept-bank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .concept-dialog-body { gap: 24px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .concept-bank-note { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 640px) {
+  .concept-bank-grid { gap: 15px; }
+  .concept-card-copy { padding: 14px 12px; }
+  .concept-card h3 { font-size: 1rem; }
+  .concept-card-tissue, .concept-card-latent, .concept-card-action { font-size: .875rem; }
+  .concept-card-action { padding-top: 14px; }
+  .concept-filters { gap: 7px; }
+  .concept-filters button { padding: 8px 12px; }
+  .concept-dialog { width: calc(100vw - 24px); max-height: 94vh; }
+  .concept-dialog-header { padding: 20px 18px; gap: 12px; }
+  .concept-dialog-header h2 { font-size: 1.8rem; }
+  .concept-dialog-header .eyebrow { letter-spacing: .06em; font-size: .875rem; }
+  .concept-dialog-body { grid-template-columns: minmax(0, 1fr); padding: 18px; gap: 26px; }
+  .concept-dialog-tiles { gap: 18px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concept-card { transition: none; }
+}

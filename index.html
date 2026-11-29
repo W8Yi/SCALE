@@ -16,11 +16,14 @@
   <link rel="preload" href="./assets/figures/coad-showcase-original.jpg" as="image">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./concept-bank.css">
   <title>SCALE: Towards Whole-Slide Counterfactual Explanations in Cancer Histopathology</title>
   <script src="./site.config.js" defer></script>
   <script src="./site.js" defer></script>
   <script src="./assets/gallery-data.js" defer></script>
   <script src="./gallery.js" defer></script>
+  <script src="./assets/concept-bank-data.js" defer></script>
+  <script src="./concept-bank.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +35,7 @@
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
       <nav id="primary-nav" aria-label="Main navigation">
-        <a href="#overview">Overview</a><a href="#context-comparison">Comparison</a><a href="#method">Method</a><a href="#gallery">Gallery</a><a href="#resources">Resources</a>
+        <a href="#overview">Overview</a><a href="#context-comparison">Comparison</a><a href="#method">Method</a><a href="#concept-bank">Concept bank</a><a href="#gallery">Gallery</a><a href="#resources">Resources</a>
         <a class="nav-github" href="https://github.com/W8Yi/SCALE" data-repo-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82c.85 0 1.71.12 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
       </nav>
     </div>
@@ -100,6 +103,46 @@
       </div>
     </section>
 
+    <section class="concept-bank section container" id="concept-bank" aria-labelledby="concept-bank-title">
+      <div class="section-heading"><div><p class="eyebrow">Inside the SAE concept bank</p><h2 id="concept-bank-title">A concept starts<br> with tissue.</h2></div><p>Explore eight sparse autoencoder concepts across colorectal, kidney, prostate, and head-and-neck tasks. Each mosaic groups real tissue tiles that activate the same latent.</p></div>
+      <div class="concept-bank-controls"><div class="concept-filters" id="concept-filters" role="group" aria-label="Filter concepts by tissue" hidden><button type="button" data-concept-filter="all" aria-pressed="true">All tissues</button><button type="button" data-concept-filter="COAD" aria-pressed="false">Colorectal</button><button type="button" data-concept-filter="KIRC" aria-pressed="false">Kidney</button><button type="button" data-concept-filter="PRAD" aria-pressed="false">Prostate</button><button type="button" data-concept-filter="HNSCC" aria-pressed="false">Head &amp; neck</button></div><p id="concept-count" aria-live="polite">8 concepts · 32 representative tiles</p></div>
+      <div class="concept-bank-grid" id="concept-bank-grid">
+        <a class="concept-card" data-concept-id="coad-normal-9843" data-tissue="COAD" href="./assets/concepts/coad-normal-9843/mosaic.webp" aria-label="Inspect Colorectal normal-associated SAE latent 9843">
+          <img src="./assets/concepts/coad-normal-9843/mosaic.webp" width="516" height="516" loading="lazy" alt="Four real colorectal tissue tiles representing SAE latent 9843">
+          <div class="concept-card-copy"><span class="concept-card-tissue">Colorectal · COAD</span><h3>Normal-associated</h3><p class="concept-card-latent">SAE latent 9843</p><span class="concept-card-action">Inspect four source tiles</span></div>
+        </a>
+        <a class="concept-card" data-concept-id="coad-tumor-4932" data-tissue="COAD" href="./assets/concepts/coad-tumor-4932/mosaic.webp" aria-label="Inspect Colorectal tumor-associated SAE latent 4932">
+          <img src="./assets/concepts/coad-tumor-4932/mosaic.webp" width="516" height="516" loading="lazy" alt="Four real colorectal tissue tiles representing SAE latent 4932">
+          <div class="concept-card-copy"><span class="concept-card-tissue">Colorectal · COAD</span><h3>Tumor-associated</h3><p class="concept-card-latent">SAE latent 4932</p><span class="concept-card-action">Inspect four source tiles</span></div>
+        </a>
+        <a class="concept-card" data-concept-id="kirc-normal-2170" data-tissue="KIRC" href="./assets/concepts/kirc-normal-2170/mosaic.webp" aria-label="Inspect Kidney normal-associated SAE latent 2170">
+          <img src="./assets/concepts/kirc-normal-2170/mosaic.webp" width="516" height="516" loading="lazy" alt="Four real kidney tissue tiles representing SAE latent 2170">
+          <div class="concept-card-copy"><span class="concept-card-tissue">Kidney · KIRC</span><h3>Normal-associated</h3><p class="concept-card-latent">SAE latent 2170</p><span class="concept-card-action">Inspect four source tiles</span></div>
+        </a>
+        <a class="concept-card" data-concept-id="kirc-tumor-4090" data-tissue="KIRC" href="./assets/concepts/kirc-tumor-4090/mosaic.webp" aria-label="Inspect Kidney tumor-associated SAE latent 4090">
+          <img src="./assets/concepts/kirc-tumor-4090/mosaic.webp" width="516" height="516" loading="lazy" alt="Four real kidney tissue tiles representing SAE latent 4090">
+          <div class="concept-card-copy"><span class="concept-card-tissue">Kidney · KIRC</span><h3>Tumor-associated</h3><p class="concept-card-latent">SAE latent 4090</p><span class="concept-card-action">Inspect four source tiles</span></div>
+        </a>
+        <a class="concept-card" data-concept-id="prad-well-3312" data-tissue="PRAD" href="./assets/concepts/prad-well-3312/mosaic.webp" aria-label="Inspect Prostate well-formed group SAE latent 3312">
+          <img src="./assets/concepts/prad-well-3312/mosaic.webp" width="516" height="516" loading="lazy" alt="Four real prostate tissue tiles representing SAE latent 3312">
+          <div class="concept-card-copy"><span class="concept-card-tissue">Prostate · PRAD</span><h3>Well-formed group</h3><p class="concept-card-latent">SAE latent 3312</p><span class="concept-card-action">Inspect four source tiles</span></div>
+        </a>
+        <a class="concept-card" data-concept-id="prad-pattern4-8481" data-tissue="PRAD" href="./assets/concepts/prad-pattern4-8481/mosaic.webp" aria-label="Inspect Prostate pattern 4 group SAE latent 8481">
+          <img src="./assets/concepts/prad-pattern4-8481/mosaic.webp" width="516" height="516" loading="lazy" alt="Four real prostate tissue tiles representing SAE latent 8481">
+          <div class="concept-card-copy"><span class="concept-card-tissue">Prostate · PRAD</span><h3>Pattern 4 group</h3><p class="concept-card-latent">SAE latent 8481</p><span class="concept-card-action">Inspect four source tiles</span></div>
+        </a>
+        <a class="concept-card" data-concept-id="hpv-positive-2645" data-tissue="HNSCC" href="./assets/concepts/hpv-positive-2645/mosaic.webp" aria-label="Inspect Head &amp; neck hpv-positive-associated SAE latent 2645">
+          <img src="./assets/concepts/hpv-positive-2645/mosaic.webp" width="516" height="516" loading="lazy" alt="Four real head &amp; neck tissue tiles representing SAE latent 2645">
+          <div class="concept-card-copy"><span class="concept-card-tissue">Head &amp; neck · HNSCC</span><h3>HPV-positive-associated</h3><p class="concept-card-latent">SAE latent 2645</p><span class="concept-card-action">Inspect four source tiles</span></div>
+        </a>
+        <a class="concept-card" data-concept-id="hpv-negative-7036" data-tissue="HNSCC" href="./assets/concepts/hpv-negative-7036/mosaic.webp" aria-label="Inspect Head &amp; neck hpv-negative-associated SAE latent 7036">
+          <img src="./assets/concepts/hpv-negative-7036/mosaic.webp" width="516" height="516" loading="lazy" alt="Four real head &amp; neck tissue tiles representing SAE latent 7036">
+          <div class="concept-card-copy"><span class="concept-card-tissue">Head &amp; neck · HNSCC</span><h3>HPV-negative-associated</h3><p class="concept-card-latent">SAE latent 7036</p><span class="concept-card-action">Inspect four source tiles</span></div>
+        </a>
+      </div>
+      <div class="concept-bank-note"><p>Real H&amp;E source tiles, extracted at 20×. Task labels describe associations found during concept discovery; a label-associated latent can respond to several tissue patterns. Open a concept to inspect its examples and recorded ranks.</p><a href="./assets/concept-bank-data.json" download>Download concept details</a></div>
+    </section>
+
     <section class="explorer section container" id="explore" aria-labelledby="explore-title">
       <div class="section-heading"><div><p class="eyebrow">The central 2×2 intervention</p><h2 id="explore-title">Four feature cells.<br> A focused intervention.</h2></div><p>Within a 4×4 generation window, steer the middle 2×2 feature cells and use the surrounding tissue as context.</p></div>
       <div class="explorer-layout">
@@ -164,6 +207,10 @@
     </div></section>
   </main>
   <footer class="site-footer container"><a class="brand footer-brand" href="#">SCALE</a><p>Making model decisions visible, across scales.</p><div><a href="https://github.com/W8Yi/SCALE" data-repo-link>GitHub</a><a href="#main">Back to top</a></div></footer>
+  <dialog class="concept-dialog" id="concept-dialog" aria-labelledby="concept-dialog-title" aria-describedby="concept-dialog-description">
+    <div class="concept-dialog-header"><div><p class="eyebrow" id="concept-dialog-meta"></p><h2 id="concept-dialog-title">SAE concept</h2></div><button class="dialog-close" id="concept-close" type="button" aria-label="Close concept">×</button></div>
+    <div class="concept-dialog-body"><div class="concept-dialog-tiles" id="concept-dialog-tiles"></div><div class="concept-dialog-details"><p id="concept-dialog-description"></p><dl><div><dt>Image source</dt><dd>Real H&amp;E tissue</dd></div><div><dt>Tile size &amp; magnification</dt><dd>256 × 256 px · 20×</dd></div><div><dt>Concept space</dt><dd>ReLU SAE · 12,288 latents</dd></div><div><dt>Representatives shown</dt><dd>4 source tiles</dd></div></dl><p class="concept-selection" id="concept-dialog-selection"></p><a class="text-link" href="./assets/concept-bank-data.json" download>Download concept details</a></div></div>
+  </dialog>
   <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-dialog-title">
     <div class="gallery-dialog-header"><div><p class="eyebrow" id="gallery-dialog-meta"></p><h2 id="gallery-dialog-title"></h2></div><button class="dialog-close" id="gallery-close" type="button" aria-label="Close example">×</button></div>
     <div class="gallery-dialog-body"><figure><div class="gallery-comparison" id="gallery-comparison" style="--split:50%"><img id="gallery-after" src="./assets/center-counterfactual.webp" alt="Counterfactual tissue"><img class="gallery-before" id="gallery-before" src="./assets/center-source.webp" alt="Original tissue"><span class="image-label original-label">Original</span><span class="image-label edited-label">Counterfactual</span><div class="compare-line" aria-hidden="true"><span>↔</span></div><input type="range" id="gallery-range" min="0" max="100" value="50" aria-label="Reveal original tissue in gallery example"></div><div class="gallery-series" id="gallery-series" hidden></div><figcaption id="gallery-figure-help">Drag the divider or use the arrow keys to compare the saved images.</figcaption></figure><div class="gallery-dialog-details"><p class="gallery-case-id" id="gallery-dialog-id"></p><p id="gallery-dialog-description"></p><div class="gallery-score-box" id="gallery-dialog-score" hidden></div><dl class="gallery-facts" id="gallery-dialog-facts"></dl><p class="gallery-evidence-note" id="gallery-dialog-evidence"></p><div class="gallery-image-links"><a id="gallery-source-link" target="_blank" rel="noopener">Open original</a><a id="gallery-edited-link" target="_blank" rel="noopener">Open counterfactual</a><a href="./assets/gallery-data.json" target="_blank" rel="noopener">Example details</a></div></div></div>
