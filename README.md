@@ -37,6 +37,8 @@ to `main`. In repository Settings → Pages, the source should be GitHub Actions
   and source-tile links; update both formats together.
 - `comparison.js` and `assets/comparison-data.json` / `.js`: the matched-window
   comparison selector and its public image index.
+- `progressive.js`, `progressive.css`, and `assets/progressive-data.json` / `.js`:
+  the saved-window replay and the explanation of extension to slide coordinates.
 
 
 ## Figure examples
@@ -74,3 +76,24 @@ images at 20× and saved as lossless WebP. Each mosaic joins four tiles with a
 white gutter. The associated discovery label describes the concept's task
 association; it is not a diagnosis of every displayed tile. Representative
 selection depends on available slides and favors source-slide diversity.
+
+## Progressive editing replay
+
+The progressive section replays eight recorded local windows on a 2,048 × 2,048
+COAD region, with 26 feature targets on an 8×8 grid. The source is the same
+region as the cover; this recorded run has its own saved final output.
+
+Every reconstructed input window and the final full-resolution canvas match the
+saved run pixel for pixel. The website presents resized lossless frames with
+play/pause, a stage slider, restart, and optional window/target overlays. Playback
+starts once when the viewer enters the viewport, respects reduced-motion
+preferences, and pauses when the viewer or tab is hidden. GIF and MP4 downloads
+use the same recorded states with illustrative playback timing.
+
+The scale panels connect the local window to the regional canvas and the
+original source slide. The marked region was verified against the raw slide
+crop. The slide panel explains extension of the coordinate schedule and is
+labeled as the original slide, not a generated whole-slide result. The gallery
+link filters to the existing whole-slide example. No new classifier scores are
+inferred. This archived regional run includes border targets; it is distinct
+from the focused central 2×2 demonstration.

@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./gallery.css">
   <link rel="stylesheet" href="./concept-bank.css">
+  <link rel="stylesheet" href="./progressive.css">
   <title>SCALE: Towards Whole-Slide Counterfactual Explanations in Cancer Histopathology</title>
   <script src="./site.config.js" defer></script>
   <script src="./site.js" defer></script>
@@ -35,6 +36,8 @@
   <script src="./gallery.js" defer></script>
   <script src="./assets/concept-bank-data.js" defer></script>
   <script src="./concept-bank.js" defer></script>
+  <script src="./assets/progressive-data.js" defer></script>
+  <script src="./progressive.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -110,7 +113,7 @@
           <article class="pipeline-step"><div class="pipeline-art window-art"><img src="./assets/figures/coad-showcase-original.jpg" alt="Tissue region with a schematic overlapping generation window" width="1400" height="1400" loading="lazy"><div class="window-grid" aria-hidden="true"></div><div class="past-window" aria-hidden="true"></div><div class="active-window" aria-hidden="true"><span></span></div></div><h3>Generate progressively</h3><p>Move overlapping PixCell windows across one evolving canvas with context preservation.</p><span class="pipeline-tag">Spatial continuity</span></article>
           <article class="pipeline-step"><div class="pipeline-art evaluate-art"><div class="mini-result"><span>Original</span><div><i style="--bar:91%;"></i></div></div><div class="mini-result edited"><span>Counterfactual</span><div><i style="--bar:26%;"></i></div></div><p>Re-encode &amp; re-evaluate</p><span class="schematic-label">Schematic</span></div><h3>Measure the change</h3><p>Re-encode generated patches and evaluate regional or whole-slide classifier responses.</p><span class="pipeline-tag">Model-level evidence</span></article>
         </div>
-        <div class="method-note"><span class="note-icon" aria-hidden="true">+</span><p><strong>Local generation, global coordination.</strong> Whole-slide editing schedules local 1,024 × 1,024-pixel windows on a shared slide canvas. Edited patches are re-encoded and mapped back into the slide’s feature bag for evaluation.</p></div>
+        <div class="method-note"><span class="note-icon" aria-hidden="true">+</span><p><strong>Local generation, global coordination.</strong> Whole-slide editing schedules local 1,024 × 1,024-pixel windows on a shared slide canvas. Edited patches are re-encoded and mapped back into the slide’s feature bag for evaluation. <a class="text-link replay-method-link" href="#progressive-editing">Watch the editing replay</a></p></div>
       </div>
     </section>
 
@@ -179,6 +182,37 @@
         </aside>
       </div>
     </section>
+
+    <section class="progressive-replay" id="progressive-editing" aria-labelledby="progressive-title"><div class="container section">
+      <div class="section-heading"><div><p class="eyebrow">Scaling through progressive edits</p><h2 id="progressive-title">Keep the window local.<br> Grow the canvas.</h2></div><p>A local generator can edit a larger field by moving across one evolving tissue canvas. Replay eight saved windows on this COAD region, then see how the same idea extends to slide coordinates.</p></div>
+      <div class="replay-layout">
+        <figure class="replay-viewer">
+          <div class="replay-topline"><span>COAD · Recorded regional replay</span><strong id="replay-step-label" aria-live="polite">Original region</strong></div>
+          <div class="replay-canvas" aria-busy="false"><img id="replay-frame" src="./assets/coad-cover-original-768.webp" width="2048" height="2048" loading="lazy" alt="Original COAD region before progressive editing"><svg id="replay-overlay" viewBox="0 0 2048 2048" aria-hidden="true"></svg></div>
+          <div class="replay-controls" data-replay-control hidden><button class="replay-button replay-button-primary" id="replay-play" type="button" aria-pressed="false">Play</button><input id="replay-range" type="range" min="0" max="8" step="1" value="0" aria-label="Saved progressive editing stage"><output id="replay-position" for="replay-range">0 / 8</output><button class="replay-button" id="replay-restart" type="button">Restart</button></div>
+          <label class="replay-overlay-label" data-replay-control hidden><input id="replay-show-overlay" type="checkbox" checked>Show the generation window and target cells</label>
+          <div class="replay-legend" data-replay-control hidden><span><i class="replay-key replay-key-current" aria-hidden="true"></i><span id="replay-target-legend">Planned targets</span></span><span><i class="replay-key replay-key-earlier" aria-hidden="true"></i>Earlier targets</span><span><i class="replay-key replay-key-window" aria-hidden="true"></i>Generation window</span></div>
+          <figcaption>Each frame follows a saved window update. Playback timing is illustrative. Window and cell overlays describe feature support; generated context pixels can also change.</figcaption>
+          <div class="replay-downloads"><span>Save the animation</span><a href="./assets/progressive/coad-progressive-editing.gif" download>GIF</a><a href="./assets/progressive/coad-progressive-editing.mp4" download>MP4 video</a></div>
+        </figure>
+        <div class="replay-copy">
+          <h3>Each window reads<br> the evolving canvas.</h3>
+          <p>Begin with the original tissue and a set of feature cells to steer. Generate one local window, write it back, and use the updated tissue as context for the next window.</p>
+          <p>Overlapping windows let the intervention grow across the region. Previously visited tissue guides later generations, connecting successive local edits on the same canvas.</p>
+          <dl class="replay-facts"><div><dt>Local window</dt><dd>1,024 × 1,024 px</dd></div><div><dt>Region canvas</dt><dd>2,048 × 2,048 px</dd></div><div><dt>Saved updates</dt><dd>8 windows</dd></div></dl>
+          <div class="replay-completion"><div><span>Edited feature targets</span><strong id="replay-count">0 / 26</strong></div><progress id="replay-progress" max="26" value="0" aria-label="Completed feature targets out of 26"></progress></div>
+          <p id="replay-step-detail">26 feature targets selected across an 8 × 8 region grid.</p>
+          <p class="replay-scope-note">This recorded run includes border targets. Its support differs from the focused central 2×2 example above. The replay has its own saved final output.</p>
+        </div>
+      </div>
+      <div class="scale-bridge" aria-label="From a local window to a whole-slide canvas">
+        <article class="scale-bridge-card"><div class="scale-bridge-media"><img src="./assets/progressive/coad-local-window.webp" width="512" height="512" loading="lazy" alt="Original tissue in the first 1024-pixel generation window"></div><div class="scale-bridge-copy"><p class="eyebrow">The local window</p><h3>Generate with nearby context</h3><p>A 1,024-pixel window gives the generator a local tissue field and selected feature targets.</p></div></article>
+        <article class="scale-bridge-card"><div class="scale-bridge-media"><img src="./assets/progressive/coad-stage-08.webp" width="768" height="768" loading="lazy" alt="Saved final COAD regional canvas after all eight window updates"></div><div class="scale-bridge-copy"><p class="eyebrow">The region canvas</p><h3>Accumulate the intervention</h3><p>Eight overlapping updates bring 26 selected targets into one 2,048-pixel regional canvas.</p></div></article>
+        <article class="scale-bridge-card"><div class="scale-bridge-media"><div class="slide-locator"><img src="./assets/progressive/coad-source-slide.webp" width="1154" height="1000" loading="lazy" alt="Original whole slide with the replay region marked in purple"><svg viewBox="0 0 18000 15595" preserveAspectRatio="none" aria-hidden="true"><rect x="7424" y="3072" width="2048" height="2048" vector-effect="non-scaling-stroke"/></svg></div></div><div class="scale-bridge-copy"><p class="eyebrow">The whole-slide canvas</p><h3>Extend the coordinate system</h3><p>The purple box locates this region on its original slide. A global schedule extends local window updates across slide coordinates.</p></div></article>
+      </div>
+      <div class="whole-slide-story"><div><h3>A slide-wide schedule. One shared canvas.</h3><p>Keep generation local while planning the windows on the full slide grid. Each window reads and updates the same global canvas. Re-encode the edited patches and evaluate their features with the whole-slide classifier.</p></div><a class="text-link" id="replay-whole-slide-link" href="#gallery">Explore a whole-slide example</a></div>
+      <p class="replay-evidence-note">The animation shows a recorded regional edit. The whole-slide panel shows the original source slide and the region’s verified location. Whole-slide classifier evaluation is a separate step.</p>
+    </div></section>
 
     <section class="coverage-section" id="tile-coverage" aria-labelledby="coverage-title"><div class="container section">
       <div class="section-heading"><div><p class="eyebrow">Control the edited-tile coverage</p><h2 id="coverage-title">Choose how much<br> tissue to steer.</h2></div><p>The same COAD source is shown with 40%, 60%, and 80% of tiles edited. The percentages describe edit coverage, not classifier confidence.</p></div>
