@@ -1,11 +1,148 @@
 {
-  "version": "scale-approved-17-v1",
-  "selection": "The 16 user-approved examples plus one central 2×2 COAD steering example.",
+  "version": "scale-selected-pdf-examples-v2",
+  "selection": "The 16 approved examples, the central 2x2 demonstration, the supplied COAD showcase, and the edited-tile coverage series.",
   "counts": {
-    "region": 16,
+    "region": 18,
     "whole-slide": 1
   },
   "examples": [
+    {
+      "id": "coad-qual-showcase",
+      "task": "COAD",
+      "direction": "normal_to_tumor",
+      "title": "Normal-to-tumor concept steering",
+      "scope": "region",
+      "slide": "COAD qualitative showcase",
+      "displaySlide": "COAD · Author-provided showcase",
+      "description": "The first colorectal source and counterfactual pair from the supplied qualitative figure. The generated view changes local glandular morphology while retaining the surrounding tissue context.",
+      "evidenceNote": "Qualitative source/counterfactual pair extracted directly from the supplied figure. No classifier probability or absolute edit count is attached to this view.",
+      "dimensions": [
+        484,
+        484
+      ],
+      "fullCanvasDimensions": [
+        484,
+        484
+      ],
+      "selectedCellCount": null,
+      "score": null,
+      "imageSourceType": "figure",
+      "original": "./assets/figures/coad-showcase-original.jpg",
+      "counterfactual": "./assets/figures/coad-showcase-counterfactual.jpg",
+      "thumbnail": "./assets/figures/coad-showcase-pair.webp",
+      "provenance": {
+        "source": "Author-provided qualitative figure, first COAD pair",
+        "processing": "Native embedded JPEGs extracted without retouching; thumbnail resized with aspect ratio preserved.",
+        "assets": [
+          {
+            "path": "./assets/figures/coad-showcase-original.jpg",
+            "sha256": "433a814f429206eeb54fe289d045ad82bbced973cf3c9b15eed14fdf5d14a43d"
+          },
+          {
+            "path": "./assets/figures/coad-showcase-counterfactual.jpg",
+            "sha256": "c6a7a6e414a146b36d4b0634a989869c17c83616f16edbfab9018207d64629da"
+          },
+          {
+            "path": "./assets/figures/coad-showcase-pair.webp",
+            "sha256": "6b7aa7293ca3e67ebd52b39ebf95f407c50575aa2e23978b2d4be678b8598ec4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coad-tile-coverage",
+      "kind": "tile-coverage",
+      "task": "COAD",
+      "direction": "normal_to_tumor",
+      "title": "Choose how many tiles to edit",
+      "scope": "region",
+      "slide": "COAD edited-tile coverage series",
+      "displaySlide": "COAD · 40%, 60%, 80% edited",
+      "description": "The same colorectal source is shown with 40%, 60%, and 80% of tiles edited, following the labels in the supplied figure. This varies edit coverage rather than reporting model confidence.",
+      "evidenceNote": "The supplied figure reports edited-tile percentages. Absolute tile counts, classifier probabilities, and a matched prototype-strength control are not provided; none are inferred here. Frames retain their original figure crops.",
+      "dimensions": [
+        716,
+        570
+      ],
+      "fullCanvasDimensions": [
+        716,
+        570
+      ],
+      "selectedCellCount": null,
+      "score": null,
+      "imageSourceType": "figure",
+      "original": "./assets/figures/coad-coverage-00.jpg",
+      "counterfactual": "./assets/figures/coad-coverage-80.jpg",
+      "thumbnail": "./assets/figures/coad-tile-coverage-pair.webp",
+      "variants": [
+        {
+          "percent": 0,
+          "label": "Source",
+          "image": "./assets/figures/coad-coverage-00.jpg",
+          "dimensions": [
+            716,
+            570
+          ],
+          "sha256": "1587f9a1c4d82f2878829ff8b63142d7b5f92f72a94fe3cd5db137ed84ea53f5"
+        },
+        {
+          "percent": 40,
+          "label": "40% edited",
+          "image": "./assets/figures/coad-coverage-40.jpg",
+          "dimensions": [
+            716,
+            570
+          ],
+          "sha256": "4763bca24a9bf0b992671988b2c723e89efe2f1fbf22bad03319ef999d485f65"
+        },
+        {
+          "percent": 60,
+          "label": "60% edited",
+          "image": "./assets/figures/coad-coverage-60.jpg",
+          "dimensions": [
+            716,
+            570
+          ],
+          "sha256": "dfdfd5616e01f723d268b5b1cde7f677f27a0b442f9a3f8f09c48bb221622e4a"
+        },
+        {
+          "percent": 80,
+          "label": "80% edited",
+          "image": "./assets/figures/coad-coverage-80.jpg",
+          "dimensions": [
+            710,
+            570
+          ],
+          "sha256": "267a846236655df8ec6f8ccc9f0714fa372a9363b1318117ab23559d8a823d39"
+        }
+      ],
+      "provenance": {
+        "source": "Author-provided qualitative figure, edited-tile coverage panel",
+        "processing": "Native embedded JPEGs extracted without retouching. Each frame retains its native dimensions.",
+        "assets": [
+          {
+            "path": "./assets/figures/coad-coverage-00.jpg",
+            "sha256": "1587f9a1c4d82f2878829ff8b63142d7b5f92f72a94fe3cd5db137ed84ea53f5"
+          },
+          {
+            "path": "./assets/figures/coad-coverage-40.jpg",
+            "sha256": "4763bca24a9bf0b992671988b2c723e89efe2f1fbf22bad03319ef999d485f65"
+          },
+          {
+            "path": "./assets/figures/coad-coverage-60.jpg",
+            "sha256": "dfdfd5616e01f723d268b5b1cde7f677f27a0b442f9a3f8f09c48bb221622e4a"
+          },
+          {
+            "path": "./assets/figures/coad-coverage-80.jpg",
+            "sha256": "267a846236655df8ec6f8ccc9f0714fa372a9363b1318117ab23559d8a823d39"
+          },
+          {
+            "path": "./assets/figures/coad-tile-coverage-pair.webp",
+            "sha256": "80113097dcc17843ecc51880c586b7bcefdee9a645a92488cd063b55aaa04db4"
+          }
+        ]
+      }
+    },
     {
       "id": "lung-luad-to-lusc-01",
       "task": "LUNG",

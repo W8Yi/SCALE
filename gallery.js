@@ -44,7 +44,8 @@
       const evidence = item.score ? `${item.score.scope} · ${item.score.label}: ${(item.score.source * 100).toFixed(1)}% → ${(item.score.edited * 100).toFixed(1)}%` : "Qualitative example · inspect morphology";
       content.append(element("p", "gallery-card-score", evidence));
       const footer = element("div", "gallery-card-footer");
-      footer.append(element("span", "", item.selectedCellCount + " selected cells"), element("span", "", "Inspect pair"));
+      const coverage = item.kind === "tile-coverage" ? "40% · 60% · 80% edited" : item.selectedCellCount == null ? "Qualitative showcase" : item.selectedCellCount + " selected cells";
+      footer.append(element("span", "", coverage), element("span", "", item.kind === "tile-coverage" ? "Inspect series" : "Inspect pair"));
       content.append(footer); card.append(picture, content);
       card.addEventListener("click", () => { openerId = item.id; openExample(item); });
       grid.append(card);
@@ -70,10 +71,25 @@
     $("#gallery-edited-link").href = item.counterfactual;
     $("#gallery-range").value = "50";
     updateSplit();
+    const isSeries = item.kind === "tile-coverage";
+    $("#gallery-comparison").hidden = isSeries;
+    $("#gallery-series").hidden = !isSeries;
+    $("#gallery-series").replaceChildren();
+    $("#gallery-figure-help").textContent = isSeries ? "Source and the three saved edited-tile coverage levels. Each image retains its figure crop." : "Drag the divider or use the arrow keys to compare the saved images.";
+    if (isSeries) item.variants.forEach((frame) => {
+      const figure = element("figure");
+      const image = element("img");
+      image.src = frame.image; image.alt = `COAD coverage series: ${frame.label}`;
+      image.width = frame.dimensions[0]; image.height = frame.dimensions[1];
+      figure.append(image, element("figcaption", "", frame.label));
+      $("#gallery-series").append(figure);
+    });
     $("#gallery-dialog-score").replaceChildren();
     $("#gallery-dialog-score").hidden = !item.score;
     if (item.score) $("#gallery-dialog-score").append(element("p", "", `${item.score.scope} · ${item.score.label}`), element("strong", "", `${(item.score.source * 100).toFixed(2)}% → ${(item.score.edited * 100).toFixed(2)}%`), element("p", "", item.score.note));
-    const facts = [["Image scope", item.scope === "whole-slide" ? "Saved whole-slide preview" : "Saved edited region"], ["Saved source image", `${item.dimensions[0].toLocaleString()} × ${item.dimensions[1].toLocaleString()} px`], ["Selected cells", String(item.selectedCellCount)], ["Classifier evidence", item.score ? item.score.scope : "Qualitative example"]];
+    const facts = [["Image scope", item.scope === "whole-slide" ? "Saved whole-slide preview" : "Saved edited region"], [item.imageSourceType === "figure" ? "Extracted figure image" : "Saved source image", `${item.dimensions[0].toLocaleString()} × ${item.dimensions[1].toLocaleString()} px`], ["Classifier evidence", item.score ? item.score.scope : "Qualitative example"]];
+    if (item.selectedCellCount != null) facts.push(["Selected cells", String(item.selectedCellCount)]);
+    if (isSeries) facts.push(["Edited-tile fractions", "40% / 60% / 80%"]);
     if (item.scope === "whole-slide") facts.push(["Whole-slide canvas", `${item.fullCanvasDimensions[0].toLocaleString()} × ${item.fullCanvasDimensions[1].toLocaleString()} px`]);
     if (item.id === "coad-center-2x2") facts.push(["Local steering support", "Middle 2 × 2 of a 4 × 4 window"]);
     $("#gallery-dialog-facts").replaceChildren();
@@ -100,5 +116,10 @@
   function move(offset) { const index = filtered.findIndex((item) => item.id === current.id); if (filtered[index + offset]) openExample(filtered[index + offset]); }
   $("#gallery-previous").addEventListener("click", () => move(-1));
   $("#gallery-next").addEventListener("click", () => move(1));
+  $("#open-coverage-example")?.addEventListener("click", () => {
+    $("#gallery-task").value = "all"; $("#gallery-scope").value = "all"; render();
+    openerId = "coad-tile-coverage";
+    openExample(collection.examples.find((item) => item.id === openerId));
+  });
   render();
 })();

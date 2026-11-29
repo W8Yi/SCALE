@@ -7,8 +7,8 @@ Project website: **https://w8yi.github.io/SCALE/**
 This repository contains the public website and its images. The research
 implementation is not included; a code release can be added later.
 
-The gallery contains 17 saved examples: 16 selected counterfactuals and one COAD
-central 2×2 steering demonstration. Image scope and classifier scope are labeled
+The gallery contains 19 examples: 16 selected counterfactuals, a COAD central
+2×2 steering demonstration, a COAD showcase, and a 40%/60%/80% edited-tile series. Image scope and classifier scope are labeled
 separately. Examples without a matching score are presented as qualitative.
 
 ## Local preview
@@ -33,3 +33,15 @@ to `main`. In repository Settings → Pages, the source should be GitHub Actions
 - `assets/gallery-data.json` and `.js`: the same public example metadata in two
   formats; update both together when changing the collection.
 
+
+## Figure examples
+
+The default showcase is the first COAD source/counterfactual pair from the
+author-provided qualitative figure. Its edited-tile coverage panel is presented
+as a separate example with Source, 40%, 60%, and 80% frames. Percentages are
+retained as labeled; absolute tile counts and classifier scores are not inferred.
+
+The naive comparison uses cropped naive and reference images from the supplied
+comparison figure. Reference images are not labeled as SCALE outputs. The SCALE
+images are saved outputs for the same source regions; this is a qualitative
+comparison with unmatched edit budgets, not a quantitative benchmark.
